@@ -1,28 +1,43 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello HomeController!{% endblock %}
+{% block title %}Chef's Table{% endblock %}
 
 {% block body %}
     <h1>Chef's Table</h1>
     <p>Découvre les recettes de la communauté</p>
 
-    <section class="cartes">
-        {% for recette in recettes %}
-            <article class="carte"
-                     data-categorie="{{ recette.categorie.id }}"
-                     data-ingredients="{% for ri in recette.recetteIngredients %}{{ ri.ingredient.nom|lower }} {% endfor %}">
-                {% if recette.image %}
-                    <img src="{{ recette.image }}" alt="{{ recette.titre }}" loading="lazy" width="400" height="250">
-                {% endif %}
-                <div class="carte-contenu">
-                    <span class="badge">{{ recette.categorie.nom }}</span>
-                    <h2>{{ recette.titre }}</h2>
-                    <p>⏱ {{ recette.tempsPreparation }} min · {{ recette.difficulte|capitalize }}</p>
-                    <a href="{{ path('app_recette_detail', {id: recette.id}) }}">Voir la recette →</a>
-                </div>
-            </article>
-        {% else %}
-            <p>Aucune recette pour le moment.</p>
-        {% endfor %}
-    </section>
+    <div data-controller="filtre">
+        <div class="filtres">
+            <input type="search" placeholder="Rechercher par ingrédient (ex : ail)…"
+                   data-filtre-target="recherche" data-action="input->filtre#filtrer">
+            <select data-filtre-target="categorie" data-action="change->filtre#filtrer">
+                <option value="">Toutes les catégories</option>
+                {% for categorie in categories %}
+                    <option value="{{ categorie.id }}">{{ categorie.nom }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <section class="cartes">
+            {% for recette in recettes %}
+                <article class="carte" data-filtre-target="carte"
+                         data-categorie="{{ recette.categorie.id }}"
+                         data-ingredients="{% for ri in recette.recetteIngredients %}{{ ri.ingredient.nom|lower }} {% endfor %}">
+                    {% if recette.image %}
+                        <img src="{{ recette.image }}" alt="{{ recette.titre }}" loading="lazy" width="400" height="250">
+                    {% endif %}
+                    <div class="carte-contenu">
+                        <span class="badge">{{ recette.categorie.nom }}</span>
+                        <h2>{{ recette.titre }}</h2>
+                        <p>⏱ {{ recette.tempsPreparation }} min · {{ recette.difficulte|capitalize }}</p>
+                        <a href="{{ path('app_recette_detail', {id: recette.id}) }}">Voir la recette →</a>
+                    </div>
+                </article>
+            {% else %}
+                <p>Aucune recette pour le moment.</p>
+            {% endfor %}
+        </section>
+
+        <p data-filtre-target="vide" hidden>Aucune recette ne correspond à ta recherche.</p>
+    </div>
 {% endblock %}

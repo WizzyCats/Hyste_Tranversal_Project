@@ -387,6 +387,33 @@ td a {
     font-weight: 600;
 }
 
+/* Les filtres */
+.filtres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.filtres input,
+.filtres select {
+    width: auto;
+}
+
+.filtres input {
+    flex: 2;
+    min-width: 220px;
+}
+
+.filtres select {
+    flex: 1;
+    min-width: 180px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
 /* Front */
 .cartes {
     display: grid;
