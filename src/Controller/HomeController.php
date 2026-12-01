@@ -27,4 +27,10 @@ final class HomeController extends AbstractController
             'recette' => $recette,
         ]);
     }
+
+    #[Route('/inspiration', name: 'app_inspiration')]
+    public function inspiration(): Response
+    {
+        return $this->render('home/inspiration.html.twig');
+    }
 }

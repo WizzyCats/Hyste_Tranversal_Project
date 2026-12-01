@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inspiration - Chef's Table{% endblock %}
+
+{% block body %}
+    <h1>Inspiration</h1>
+    <p>Des idées de recettes du monde entier, grâce à TheMealDB</p>
+
+    <div data-controller="inspiration">
+        <div class="filtres">
+            <input type="search" placeholder="Nom d'un plat en anglais (ex : curry)…"
+                   data-inspiration-target="recherche"
+                   data-action="keydown.enter->inspiration#rechercher">
+            <button type="button" data-action="inspiration#rechercher">Rechercher</button>
+            <button type="button" data-action="inspiration#hasard">Au hasard 🎲</button>
+        </div>
+
+        <p data-inspiration-target="message" hidden></p>
+        <section class="cartes" data-inspiration-target="resultats"></section>
+    </div>
+{% endblock %}

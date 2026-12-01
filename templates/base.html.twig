@@ -19,6 +19,7 @@
     <header>
         <nav>
             <a href="{{ path('app_home') }}" class="{{ route == 'app_home' ? 'active' }}">Accueil</a>
+            <a href="{{ path('app_inspiration') }}" class="{{ route == 'app_inspiration' ? 'active' }}">Inspiration</a>
             {% if is_granted('ROLE_ADMIN') %}
                 <a href="{{ path('admin_dashboard') }}" class="{{ route == 'admin_dashboard' ? 'active' }}">Admin</a>
             {% endif %}
