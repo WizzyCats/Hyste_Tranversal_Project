@@ -35,11 +35,11 @@
             </tr>
         {% else %}
             <tr>
-                <td colspan="9">no records found</td>
+                <td colspan="9">Recette non trouvée</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
 
-    <a href="{{ path('app_recette_new') }}">Create new</a>
+    <a href="{{ path('app_recette_new') }}" class="bouton">+ Ajouter une recette</a>
 {% endblock %}

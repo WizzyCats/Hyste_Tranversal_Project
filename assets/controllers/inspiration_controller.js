@@ -10,33 +10,35 @@ export default class extends Controller {
     }
 
     async hasard() {
-        await this.charger(`${API}/random.php`);
+        await this.charger([1, 2, 3, 4, 5, 6].map(() => `${API}/random.php`));
     }
 
     async rechercher() {
         const terme = this.rechercheTarget.value.trim();
         if (terme === '') return;
-        await this.charger(`${API}/search.php?s=${encodeURIComponent(terme)}`);
+        await this.charger([`${API}/search.php?s=${encodeURIComponent(terme)}`]);
     }
 
-    async charger(url) {
+    async charger(urls) {
         this.afficherMessage('Chargement…');
         this.resultatsTarget.replaceChildren();
 
         try {
-            const reponse = await fetch(url);
-            if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
-            const donnees = await reponse.json();
+            const reponses = await Promise.all(urls.map(url => fetch(url, { cache: 'no-store' })));
+            if (reponses.some(reponse => !reponse.ok)) throw new Error('Erreur HTTP');
+            const donnees = await Promise.all(reponses.map(reponse => reponse.json()));
 
-            if (!donnees.meals) {
+            // On rassemble toutes les recettes, puis on retire les doublons (même idMeal)
+            const plats = donnees.flatMap(d => d.meals ?? []);
+            const uniques = [...new Map(plats.map(plat => [plat.idMeal, plat])).values()];
+
+            if (uniques.length === 0) {
                 this.afficherMessage('Aucune recette trouvée, essaie un autre mot (en anglais).');
                 return;
             }
 
             this.afficherMessage(null);
-            donnees.meals.slice(0, 12).forEach(plat => {
-                this.resultatsTarget.appendChild(this.creerCarte(plat));
-            });
+            uniques.forEach(plat => this.resultatsTarget.appendChild(this.creerCarte(plat)));
         } catch (erreur) {
             this.afficherMessage("Impossible de joindre l'API, réessaie plus tard.");
         }
