@@ -19,7 +19,7 @@
 
     --nuage: #fdfaff;
     --texte: #3b2f5e;
-    --texte-doux: #7a6fa0;
+    --texte-doux: #6a5f94; /* ratio 5,5:1 sur --nuage (WCAG AA) */
     --erreur: #e0457b;
 
     --arc-en-ciel: linear-gradient(90deg, var(--rose), var(--peche), var(--jaune), var(--menthe), var(--bleu), var(--lavande));
@@ -301,6 +301,10 @@ form ul:not([data-collection-target]) > li {
     min-width: 120px;
 }
 
+/* Espace entre la liste et le bouton "+ Ajouter un ingrédient" */
+[data-collection-target] {
+    margin-bottom: 1rem;
+}
 
 /* ===== 8. Listes (menu admin, ingrédients, erreurs) ===== */
 ul {
@@ -379,7 +383,11 @@ td {
     word-break: break-word;
 }
 
+/* Liens show/edit : zone tactile d'au moins 24px (accessibilité) */
 td a {
+    display: inline-block;
+    min-height: 24px;
+    padding: 0.2rem 0.4rem;
     color: var(--nuit-claire);
     font-weight: 600;
 }

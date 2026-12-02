@@ -4,10 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Chef's Table{% endblock %}</title>
-    {# garde ici ta ligne <link rel="icon" ...> d'origine #}
+    <meta name="description" content="{% block description %}Chef's Table : partage et découvre des recettes, cherche par ingrédient et trouve l'inspiration du monde entier.{% endblock %}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍲</text></svg>">
     {% block stylesheets %}{% endblock %}
     {% block javascripts %}
         {% block importmap %}{{ importmap('app') }}{% endblock %}
@@ -24,7 +25,7 @@
                 <a href="{{ path('admin_dashboard') }}" class="{{ route == 'admin_dashboard' ? 'active' }}">Admin</a>
             {% endif %}
             {% if app.user %}
-                <a href="{{ path('app_logout') }}">Déconnexion</a>
+                <a href="{{ path('app_logout') }}" data-turbo-prefetch="false">Déconnexion</a>
             {% else %}
                 <a href="{{ path('app_login') }}" class="{{ route == 'app_login' ? 'active' }}">Connexion</a>
                 <a href="{{ path('app_register') }}" class="{{ route == 'app_register' ? 'active' }}">Inscription</a>

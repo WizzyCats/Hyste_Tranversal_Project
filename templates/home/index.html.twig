@@ -9,8 +9,10 @@
     <div data-controller="filtre">
         <div class="filtres">
             <input type="search" placeholder="Rechercher par ingrédient (ex : ail)…"
+                   aria-label="Rechercher une recette par ingrédient"
                    data-filtre-target="recherche" data-action="input->filtre#filtrer">
-            <select data-filtre-target="categorie" data-action="change->filtre#filtrer">
+            <select aria-label="Filtrer par catégorie"
+                    data-filtre-target="categorie" data-action="change->filtre#filtrer">
                 <option value="">Toutes les catégories</option>
                 {% for categorie in categories %}
                     <option value="{{ categorie.id }}">{{ categorie.nom }}</option>
@@ -24,7 +26,9 @@
                          data-categorie="{{ recette.categorie.id }}"
                          data-ingredients="{% for ri in recette.recetteIngredients %}{{ ri.ingredient.nom|lower }} {% endfor %}">
                     {% if recette.image %}
-                        <img src="{{ recette.image }}" alt="{{ recette.titre }}" loading="lazy" width="400" height="250">
+                        <img src="{{ recette.image }}" alt="{{ recette.titre }}" width="400" height="250"
+                             loading="{{ loop.index <= 3 ? 'eager' : 'lazy' }}"
+                             {% if loop.first %}fetchpriority="high"{% endif %}>
                     {% endif %}
                     <div class="carte-contenu">
                         <span class="badge">{{ recette.categorie.nom }}</span>
